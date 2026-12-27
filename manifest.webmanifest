@@ -1,0 +1,14 @@
+{
+  "name": "ABO ALDIB",
+  "short_name": "ABO ALDIB",
+  "description": "نظام الإدارة المالية الشخصية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101010",
+  "theme_color": "#111111",
+  "icons": []
+}
