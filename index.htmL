@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="ABO ALDIB - إدارة مالية شخصية">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ABO ALDIB ⚜️⚖️</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--text:#f5f1e8;--muted:#aaa397;--gold:#d4ad59;--line:#403622;--red:#e58c83;--green:#9bc89c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:82px}
+body.light{--bg:#f4f0e7;--panel:#fffdf8;--panel2:#eee8dc;--text:#211d16;--muted:#746d60;--gold:#9a7225;--line:#d9cba9;--red:#b54b40;--green:#367c42}
+header{padding:22px 18px 15px;background:linear-gradient(140deg,#171717,#252016);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+body.light header{background:linear-gradient(140deg,#fffdf8,#eee5d2)}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.brand h1{font-size:22px;letter-spacing:1px;color:var(--gold);margin:0}
+.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.actions{display:flex;gap:8px}
+.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--gold);border-radius:12px;padding:9px 11px;font-size:17px}
+main{padding:16px;max-width:760px;margin:auto}
+.welcome{color:var(--muted);font-size:13px;margin:4px 0 13px}
+.balance{background:linear-gradient(135deg,#252016,#111);border:1px solid #6b5429;border-radius:20px;padding:19px;margin-bottom:14px}
+body.light .balance{background:linear-gradient(135deg,#fff7e4,#e9d8b2)}
+.balance .label{color:var(--gold);font-size:13px}
+.amount{font-size:32px;font-weight:750;margin:8px 0 2px;direction:ltr;text-align:right}
+.sub{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat .ico{font-size:20px;color:var(--gold)}
+.stat label{display:block;color:var(--muted);font-size:12px;margin:8px 0 4px}
+.stat strong{font-size:18px;direction:ltr;display:block;text-align:right}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}
+.sectionhead h2{font-size:16px;margin:0}
+.link{color:var(--gold);background:none;border:0;font:inherit}
+.rowitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowitem:last-child{border:0}
+.rowitem b{font-size:13px}
+.rowitem small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.pos{color:var(--green);direction:ltr}
+.neg{color:var(--red);direction:ltr}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px}
+nav button span{font-size:20px}
+nav button.active{color:var(--gold)}
+.page{display:none}
+.page.active{display:block}
+button.primary{background:var(--gold);color:#17130b;border:0;border-radius:12px;padding:12px 15px;font-weight:700}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px}
+input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;margin:5px 0 12px}
+label{font-size:12px;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:10}
+.modal.show{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px;width:100%;max-height:90vh;overflow:auto}
+.sheet h2{margin:0 0 14px;color:var(--gold);font-size:18px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:22px}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--panel2);color:var(--gold);font-size:10px}
+.note{font-size:11px;color:var(--muted);line-height:1.7}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools>*{flex:1}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<div><h1>ABO ALDIB ⚜️⚖️</h1><small>نظام الإدارة المالية الشخصية</small></div>
+<div class="actions">
+<button class="iconbtn" id="themeBtn" title="تغيير المظهر">☼</button>
+<button class="iconbtn" id="notifyBtn" title="تفعيل الإشعارات">♧</button>
+</div>
+</div>
+</header>
+
+<main>
+<section id="dashboard" class="page active">
+<div class="welcome">أهلاً بك · ملخصك المالي</div>
+<div class="balance">
+<div class="label">إجمالي الرصيد المسجل بالدولار</div>
+<div class="amount" id="totalBalance">$0.00</div>
+<div class="sub">يعرض مجموع الحركات المسجلة — أضف معاملاتك للبدء</div>
+</div>
+<div class="grid">
+<div class="stat"><div class="ico">↗</div><label>إجمالي الدخل</label><strong id="income">$0.00</strong></div>
+<div class="stat"><div class="ico">↘</div><label>إجمالي المصروف</label><strong id="expense">$0.00</strong></div>
+<div class="stat"><div class="ico">♧</div><label>ديون لك</label><strong id="owed">$0.00</strong></div>
+<div class="stat"><div class="ico">⚖</div><label>ديون عليك</label><strong id="owing">$0.00</strong></div>
+</div>
+<div class="sectionhead"><h2>آخر المعاملات</h2><button class="link" data-go="transactions">عرض الكل ←</button></div>
+<div class="card" id="recent"></div>
+<div class="sectionhead"><h2>التذكيرات القادمة</h2><button class="link" data-go="reminders">عرض الكل ←</button></div>
+<div class="card" id="upcoming"></div>
+</section>
+
+<section id="transactions" class="page">
+<div class="sectionhead"><h2>المعاملات المالية</h2><button class="primary" id="addTx">＋ إضافة</button></div>
+<div class="card" id="txList"></div>
+</section>
+
+<section id="debts" class="page">
+<div class="sectionhead"><h2>الديون</h2><button class="primary" id="addDebt">＋ إضافة دين</button></div>
+<div class="card" id="debtList"></div>
+</section>
+
+<section id="reminders" class="page">
+<div class="sectionhead"><h2>المواعيد والتذكيرات</h2><button class="primary" id="addReminder">＋ تذكير</button></div>
+<div class="card" id="reminderList"></div>
+<p class="note">تعمل التذكيرات داخل التطبيق، ويمكن للمتصفح إرسال إشعارات عندما تسمح بذلك. قد يقيّد نظام Android الإشعارات عند إغلاق صفحة الويب؛ التنبيهات الموثوقة في الخلفية تحتاج نسخة Android أصلية.</p>
+</section>
+
+<section id="settings" class="page">
+<div class="sectionhead"><h2>الإعدادات والنسخ الاحتياطي</h2></div>
+<div class="card">
+<label>سعر الدولار الرسمي مقابل SYP (يدوي)</label>
+<input id="official" type="number" min="0" step="0.01" placeholder="أدخل السعر الرسمي">
+<label>سعر الدولار الموازي مقابل SYP (يدوي)</label>
+<input id="parallel" type="number" min="0" step="0.01" placeholder="أدخل السعر الموازي">
+<button class="primary" id="saveRates">حفظ أسعار الصرف</button>
+<p class="note">لا يوجد ربط مباشر بمصدر أسعار حالياً. أدخل الأسعار من مصدر موثوق. لا يتم تحديثها تلقائياً كل ساعة في هذه النسخة.</p>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<div class="rowitem"><div><b>العملة الأساسية</b><small>USD — الدولار الأمريكي</small></div><span class="pill">USD</span></div>
+<div class="rowitem"><div><b>العملة الثانية</b><small>SYP — الليرة السورية الجديدة</small></div><span class="pill">SYP</span></div>
+<div class="tools" style="margin-top:14px">
+<button class="secondary" id="export">تصدير نسخة احتياطية</button>
+<button class="secondary" id="importBtn">استيراد نسخة</button>
+<input id="importFile" type="file" accept="application/json" hidden>
+</div>
+<p class="note">بيانات هذه النسخة محفوظة محلياً على هذا الجهاز والمتصفح. احفظ نسخة احتياطية بانتظام. تسجيل Google والمزامنة السحابية غير مفعّلين بعد.</p>
+</div>
+</section>
+</main>
+
+<nav>
+<button class="active" data-go="dashboard"><span>⌂</span>الرئيسية</button>
+<button data-go="transactions"><span>⇄</span>المعاملات</button>
+<button data-go="debts"><span>♧</span>الديون</button>
+<button data-go="reminders"><span>◷</span>التذكيرات</button>
+<button data-go="settings"><span>⚙</span>الإعدادات</button>
+</nav>
+
+<div class="modal" id="modal">
+<div class="sheet">
+<h2 id="modalTitle">إضافة</h2>
+<div id="modalBody"></div>
+<div class="tools">
+<button class="primary" id="saveModal">حفظ</button>
+<button class="secondary" id="closeModal">إلغاء</button>
+</div>
+</div>
+</div>
+
+<script>
+const KEY='abo_aldib_v1_data';
+let data;
+try{
+data=JSON.parse(localStorage.getItem(KEY)||'{"transactions":[],"debts":[],"reminders":[],"rates":{"official":"","parallel":""}}');
+if(!Array.isArray(data.transactions)||!Array.isArray(data.debts)||!Array.isArray(data.reminders))throw new Error('Invalid data');
+}catch(e){
+data={transactions:[],debts:[],reminders:[],rates:{official:'',parallel:''}};
+}
+let modalSave=null;
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(n)||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showPage(id){
+document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));
+document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.go===id));
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+function item(title,sub,value,cls=''){
+return `<div class="rowitem"><div><b>${esc(title)}</b><small>${esc(sub)}</small></div><strong class="${cls}">${value}</strong></div>`;
+}
+function render(){
+const inc=data.transactions.filter(x=>x.type==='income').reduce((a,x)=>a+(+x.amount||0),0);
+const out=data.transactions.filter(x=>x.type==='expense').reduce((a,x)=>a+(+x.amount||0),0);
+$('totalBalance').textContent=money(inc-out);
+$('income').textContent=money(inc);
+$('expense').textContent=money(out);
+$('owed').textContent=money(data.debts.filter(x=>x.type==='owed').reduce((a,x)=>a+(+x.amount||0),0));
+$('owing').textContent=money(data.debts.filter(x=>x.type==='owing').reduce((a,x)=>a+(+x.amount||0),0));
+const tx=[...data.transactions].reverse();
+$('recent').innerHTML=tx.slice(0,4).map(x=>item(x.title,x.date+' · '+(x.type==='income'?'دخل':'مصروف'),(x.type==='income'?'+':'−')+money(x.amount),x.type==='income'?'pos':'neg')).join('')||'<div class="empty">لا توجد معاملات بعد</div>';
+$('txList').innerHTML=tx.map(x=>item(x.title,x.date+' · '+(x.type==='income'?'دخل':'مصروف'),(x.type==='income'?'+':'−')+money(x.amount),x.type==='income'?'pos':'neg')).join('')||'<div class="empty">ابدأ بإضافة أول معاملة</div>';
+$('debtList').innerHTML=[...data.debts].reverse().map(x=>item(x.person,(x.type==='owed'?'لك':'عليك')+' · '+x.due,money(x.amount),x.type==='owed'?'pos':'neg')).join('')||'<div class="empty">لا توجد ديون مسجلة</div>';
+const rs=[...data.reminders].sort((a,b)=>a.date.localeCompare(b.date));
+$('reminderList').innerHTML=rs.map(x=>item(x.title,x.date+' · '+x.time,'◷')).join('')||'<div class="empty">لا توجد تذكيرات</div>';
+$('upcoming').innerHTML=rs.filter(x=>new Date(x.date+'T'+x.time)>=new Date()).slice(0,3).map(x=>item(x.title,x.date+' · '+x.time,'◷')).join('')||'<div class="empty">لا توجد مواعيد قادمة</div>';
+$('official').value=data.rates?.official||'';
+$('parallel').value=data.rates?.parallel||'';
+}
+function openModal(title,fields,save){
+$('modalTitle').textContent=title;
+$('modalBody').innerHTML=fields;
+modalSave=save;
+$('modal').classList.add('show');
+}
+$('closeModal').onclick=()=>$('modal').classList.remove('show');
+$('saveModal').onclick=()=>{
+if(modalSave&&modalSave()!==false){
+$('modal').classList.remove('show');
+persist();
+}
+};
+$('addTx').onclick=()=>openModal('إضافة معاملة',`
+<label>نوع المعاملة</label>
+<select id="fType"><option value="income">دخل</option><option value="expense">مصروف</option></select>
+<label>البيان</label>
+<input id="fTitle" placeholder="مثال: راتب أو مشتريات">
+<div class="formgrid">
+<div><label>المبلغ بالدولار</label><input id="fAmount" type="number" min="0.01" step="0.01"></div>
+<div><label>التاريخ</label><input id="fDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+</div>
+<label>ملاحظات (اختياري)</label><textarea id="fNote" rows="2"></textarea>
+`,()=>{
+let amount=+$('fAmount').value;
+if(!$('fTitle').value.trim()||amount<=0)return alert('أدخل البيان والمبلغ بشكل صحيح'),false;
+data.transactions.push({type:$('fType').value,title:$('fTitle').value,amount,date:$('fDate').value,note:$('fNote').value});
+});
+$('addDebt').onclick=()=>openModal('إضافة دين',`
+<label>اسم الشخص أو الشركة</label><input id="dPerson" placeholder="الاسم">
+<label>نوع الدين</label>
+<select id="dType"><option value="owed">دين لك (مستحق عندك)</option><option value="owing">دين عليك (مستحق عليك)</option></select>
+<div class="formgrid">
+<div><label>المبلغ USD</label><input id="dAmount" type="number" min="0.01" step="0.01"></div>
+<div><label>تاريخ الاستحقاق</label><input id="dDue" type="date"></div>
+</div>
+`,()=>{
+let amount=+$('dAmount').value;
+if(!$('dPerson').value.trim()||amount<=0)return alert('أكمل البيانات'),false;
+data.debts.push({person:$('dPerson').value,type:$('dType').value,amount,due:$('dDue').value||'غير محدد'});
+});
+$('addReminder').onclick=()=>openModal('إضافة تذكير',`
+<label>عنوان التذكير</label><input id="rTitle" placeholder="موعد أو فاتورة أو مهمة">
+<div class="formgrid">
+<div><label>التاريخ</label><input id="rDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+<div><label>الوقت</label><input id="rTime" type="time" value="09:00"></div>
+</div>
+<label>التنبيه قبل الموعد</label>
+<select id="rBefore">
+<option value="0">في وقت الموعد</option>
+<option value="10">قبل 10 دقائق</option>
+<option value="30">قبل 30 دقيقة</option>
+<option value="60">قبل ساعة</option>
+<option value="1440">قبل يوم</option>
+</select>
+`,()=>{
+if(!$('rTitle').value.trim())return alert('أدخل عنوان التذكير'),false;
+data.reminders.push({title:$('rTitle').value,date:$('rDate').value,time:$('rTime').value,before:+$('rBefore').value,notified:false});
+});
+$('saveRates').onclick=()=>{
+data.rates={official:$('official').value,parallel:$('parallel').value};
+persist();
+alert('تم حفظ أسعار الصرف يدوياً');
+};
+$('themeBtn').onclick=()=>{
+document.body.classList.toggle('light');
+localStorage.setItem('abo_theme',document.body.classList.contains('light')?'light':'dark');
+};
+if(localStorage.getItem('abo_theme')==='light')document.body.classList.add('light');
+$('notifyBtn').onclick=async()=>{
+if(!('Notification'in window))return alert('الإشعارات غير مدعومة في هذا المتصفح');
+let p=await Notification.requestPermission();
+alert(p==='granted'?'تم السماح بالإشعارات أثناء عمل التطبيق':'لم يتم السماح بالإشعارات');
+};
+$('export').onclick=()=>{
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='ABO_ALDIB_backup.json';
+a.click();
+URL.revokeObjectURL(a.href);
+};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+try{
+if(!e.target.files[0])return;
+let obj=JSON.parse(await e.target.files[0].text());
+if(!Array.isArray(obj.transactions)||!Array.isArray(obj.debts)||!Array.isArray(obj.reminders))throw new Error('Invalid backup');
+data=obj;
+persist();
+alert('تم استيراد النسخة الاحتياطية');
+}catch(_){alert('ملف النسخة الاحتياطية غير صالح');}
+};
+function checkReminders(){
+if(!('Notification'in window)||Notification.permission!=='granted')return;
+const now=new Date();
+data.reminders.forEach(r=>{
+if(r.notified)return;
+let when=new Date(r.date+'T'+r.time);
+let trigger=new Date(when.getTime()-(r.before||0)*60000);
+if(now>=trigger&&now<=new Date(when.getTime()+5*60000)){
+new Notification('ABO ALDIB ⚜️⚖️',{body:'تذكير: '+r.title});
+r.notified=true;
+localStorage.setItem(KEY,JSON.stringify(data));
+}
+});
+}
+setInterval(checkReminders,30000);
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
